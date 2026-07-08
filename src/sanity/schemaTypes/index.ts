@@ -1,5 +1,6 @@
-import { type SchemaTypeDefinition } from 'sanity'
+import homePage from "./singletons/homePage";
+import { type SchemaTypeDefinition } from "sanity";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [],
-}
+  types: [homePage]
+};
