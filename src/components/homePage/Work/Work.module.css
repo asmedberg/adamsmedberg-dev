@@ -1,0 +1,43 @@
+.section {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  max-width: 120rem;
+  margin: 4rem auto;
+  padding-inline: 4rem;
+}
+
+.figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px dotted var(--accent);
+  background: color-mix(var(--background) 80%, #fff 20%);
+}
+
+.caption {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+
+  > h2 {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  > span {
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}

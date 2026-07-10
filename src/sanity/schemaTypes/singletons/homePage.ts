@@ -9,6 +9,12 @@ export default defineType({
       name: "title",
       title: "Title",
       type: "string"
+    }),
+    defineField({
+      name: "work",
+      title: "Work",
+      type: "array",
+      of: [{ type: "reference", to: [{ type: "work" }] }]
     })
   ]
 });
