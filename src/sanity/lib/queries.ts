@@ -1,14 +1,9 @@
 import { defineQuery } from "next-sanity";
 
-export const HOME_QUERY = defineQuery(`
+export const HERO_QUERY = defineQuery(`
   *[_type == "homePage"][0]{
-    ...,
-    "work": work[]->{
-      _id,
-      category,
-      date,
-      preview
-    }
+    title,
+    intro
   }
 `);
 

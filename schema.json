@@ -756,6 +756,13 @@
         },
         "optional": true
       },
+      "intro": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "work": {
         "type": "objectAttribute",
         "value": {

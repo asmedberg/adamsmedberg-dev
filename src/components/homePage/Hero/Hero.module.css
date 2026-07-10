@@ -1,5 +1,21 @@
 .section {
   max-width: 120rem;
-  margin: 4rem auto;
+  margin: 6rem auto;
   padding-inline: 4rem;
+}
+
+.content {
+  max-width: 78ch;
+}
+
+.title {
+  margin-bottom: 0.25em;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.intro {
+  font-size: 1.5rem;
+  text-wrap: balance;
 }

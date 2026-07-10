@@ -4,11 +4,15 @@ import { sanityFetch } from "@/sanity/lib/live";
 import { urlFor } from "@/sanity/lib/image";
 import { getImageDimensions } from "@/sanity/helpers/getImageDimensions";
 import { WORKLIST_QUERY } from "@/sanity/lib/queries";
-import { SanityImageAssetReference } from "@/sanity/types/sanity.types";
 import styles from "./Work.module.css";
 
+type AssetType = {
+  _ref: string;
+  _type: string;
+};
+
 type PreviewProps = {
-  asset?: SanityImageAssetReference | undefined;
+  asset?: AssetType;
   altText?: string;
 };
 
@@ -32,12 +36,12 @@ export default async function Work() {
   return (
     <section className={styles.section}>
       {work?.map(w => (
-        <Link key={w._id} href={w.slug!}>
+        <Link key={w._id} href={`/${w.slug}`}>
           <figure className={styles.figure}>
             <Preview asset={w.preview?.asset} altText={w.preview?.altText} />
             <figcaption className={styles.caption}>
               <h2>{w.title}</h2>
-              {w.category ? <span>{w.category}</span> : null}
+              <span>{w.category}</span>
             </figcaption>
           </figure>
         </Link>

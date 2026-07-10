@@ -11,10 +11,22 @@ export default defineType({
       type: "string"
     }),
     defineField({
+      name: "intro",
+      title: "Intro",
+      type: "text"
+    }),
+    defineField({
       name: "work",
       title: "Work",
       type: "array",
       of: [{ type: "reference", to: [{ type: "work" }] }]
     })
-  ]
+  ],
+  preview: {
+    prepare() {
+      return {
+        title: "Home Page"
+      };
+    }
+  }
 });

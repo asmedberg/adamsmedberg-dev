@@ -136,6 +136,7 @@ export type HomePage = {
   _updatedAt: string;
   _rev: string;
   title?: string;
+  intro?: string;
   work?: Array<
     {
       _key: string;
@@ -259,28 +260,11 @@ export type AllSanitySchemaTypes =
   | Geopoint;
 
 // Source: src/sanity/lib/queries.ts
-// Variable: HOME_QUERY
-// Query: *[_type == "homePage"][0]{    ...,    "work": work[]->{      _id,      category,      date,      preview    }  }
-export type HOME_QUERY_RESULT = {
-  _id: string;
-  _type: "homePage";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title?: string;
-  work: Array<{
-    _id: string;
-    category: string | null;
-    date: string | null;
-    preview: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      altText?: string;
-      _type: "image";
-    } | null;
-  }> | null;
+// Variable: HERO_QUERY
+// Query: *[_type == "homePage"][0]{    title,    intro  }
+export type HERO_QUERY_RESULT = {
+  title: string | null;
+  intro: string | null;
 } | null;
 
 // Source: src/sanity/lib/queries.ts
@@ -456,7 +440,7 @@ export type WORK_QUERY_RESULT = {
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    '\n  *[_type == "homePage"][0]{\n    ...,\n    "work": work[]->{\n      _id,\n      category,\n      date,\n      preview\n    }\n  }\n': HOME_QUERY_RESULT;
+    '\n  *[_type == "homePage"][0]{\n    title,\n    intro\n  }\n': HERO_QUERY_RESULT;
     '\n  *[_type == "homePage"][0]{\n    work[]->{\n      _id,\n      title,\n      "slug": slug.current,\n      category,\n      date,\n      preview\n    }\n  }\n': WORKLIST_QUERY_RESULT;
     '\n  *[_type=="work" && defined(slug)]\n': WORKS_QUERY_RESULT;
     '\n  *[_type=="work" && slug.current == $slug][0]\n': WORK_QUERY_RESULT;
