@@ -36,15 +36,16 @@ export default async function Work() {
   return (
     <section className={styles.section}>
       {work?.map(w => (
-        <Link key={w._id} href={`/${w.slug}`}>
-          <figure className={styles.figure}>
-            <Preview asset={w.preview?.asset} altText={w.preview?.altText} />
-            <figcaption className={styles.caption}>
-              <h2>{w.title}</h2>
-              <span>{w.category}</span>
-            </figcaption>
-          </figure>
-        </Link>
+        <div key={w._id} className={styles.item}>
+          <div className={styles.details}>
+            <h2 className={styles.title}>{w.title}</h2>
+            <p className={styles.category}>{w.category}</p>
+            <Link href={`/${w.slug}`} className={styles.link}>
+              View Project
+            </Link>
+          </div>
+          <Preview asset={w.preview?.asset} altText={w.preview?.altText} />
+        </div>
       ))}
     </section>
   );

@@ -2,6 +2,8 @@
   --background: #121316;
   --foreground: #eceae3;
   --accent: #c4f042;
+
+  --content-width: 80rem;
 }
 
 html {
