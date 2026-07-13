@@ -14,6 +14,8 @@ export const WORKLIST_QUERY = defineQuery(`
       title,
       "slug": slug.current,
       category,
+      description,
+      stack,
       date,
       preview
     }

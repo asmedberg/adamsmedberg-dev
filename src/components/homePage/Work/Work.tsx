@@ -40,6 +40,16 @@ export default async function Work() {
           <div className={styles.details}>
             <h2 className={styles.title}>{w.title}</h2>
             <p className={styles.category}>{w.category}</p>
+            <p className={styles.description}>{w.description}</p>
+            {w.stack && (
+              <ul className={styles.stack}>
+                {w.stack.map(s => (
+                  <li key={s} className={styles.stackItem}>
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            )}
             <Link href={`/${w.slug}`} className={styles.link}>
               View Project
             </Link>

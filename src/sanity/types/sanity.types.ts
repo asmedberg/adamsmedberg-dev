@@ -269,13 +269,15 @@ export type HERO_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: WORKLIST_QUERY
-// Query: *[_type == "homePage"][0]{    work[]->{      _id,      title,      "slug": slug.current,      category,      date,      preview    }  }
+// Query: *[_type == "homePage"][0]{    work[]->{      _id,      title,      "slug": slug.current,      category,      description,      stack,      date,      preview    }  }
 export type WORKLIST_QUERY_RESULT = {
   work: Array<{
     _id: string;
     title: string | null;
     slug: string | null;
     category: string | null;
+    description: string | null;
+    stack: Array<string> | null;
     date: string | null;
     preview: {
       asset?: SanityImageAssetReference;
@@ -441,7 +443,7 @@ import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
     '\n  *[_type == "homePage"][0]{\n    title,\n    intro\n  }\n': HERO_QUERY_RESULT;
-    '\n  *[_type == "homePage"][0]{\n    work[]->{\n      _id,\n      title,\n      "slug": slug.current,\n      category,\n      date,\n      preview\n    }\n  }\n': WORKLIST_QUERY_RESULT;
+    '\n  *[_type == "homePage"][0]{\n    work[]->{\n      _id,\n      title,\n      "slug": slug.current,\n      category,\n      description,\n      stack,\n      date,\n      preview\n    }\n  }\n': WORKLIST_QUERY_RESULT;
     '\n  *[_type=="work" && defined(slug)]\n': WORKS_QUERY_RESULT;
     '\n  *[_type=="work" && slug.current == $slug][0]\n': WORK_QUERY_RESULT;
   }
