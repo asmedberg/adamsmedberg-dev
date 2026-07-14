@@ -2,18 +2,33 @@
   display: flex;
   align-items: center;
   min-height: 60vh;
-  padding: 6rem 4rem;
+  padding: 6rem var(--space-small);
 }
 
 .title {
   margin-bottom: 0.25em;
-  font-size: 2rem;
+  font-size: 1.625rem;
   font-weight: 700;
   color: var(--accent);
+  text-wrap: balance;
 }
 
 .intro {
   max-width: 78ch;
-  font-size: 1.5rem;
+  font-size: 1.125rem;
   text-wrap: balance;
+}
+
+@media (min-width: 37.5rem) {
+  .section {
+    padding-inline: var(--space-normal);
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .intro {
+    font-size: 1.5rem;
+  }
 }
