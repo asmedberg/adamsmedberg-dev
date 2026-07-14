@@ -1,8 +1,10 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Space_Grotesk, Space_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
+import { SanityLive } from "@/sanity/lib/live";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -31,6 +33,8 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <SanityLive />
+        <Analytics />
       </body>
     </html>
   );

@@ -58,11 +58,6 @@
   font-size: 1.5rem;
 }
 
-.link {
-  color: var(--accent);
-  text-decoration: underline;
-}
-
 .visuals {
   display: flex;
   flex-direction: column;

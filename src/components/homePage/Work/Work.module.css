@@ -1,7 +1,6 @@
 .section {
   padding-inline: 4rem;
   border-top: 1px dotted var(--accent);
-  border-bottom: 1px dotted var(--accent);
 }
 
 .item {
@@ -68,6 +67,7 @@
   background: var(--accent);
   font-weight: bold;
   color: var(--background);
+  transition: background 0.15s ease;
 
   &::before {
     content: "";
@@ -78,6 +78,16 @@
     border-left: 1.125rem solid var(--accent);
     border-top: 1.125rem solid transparent;
     border-bottom: 1.125rem solid transparent;
+    transition: border-color 0.15s ease;
+  }
+
+  &:hover {
+    color: var(--background);
+    background: color-mix(var(--accent) 75%, transparent 25%);
+
+    &::before {
+      border-left-color: color-mix(var(--accent) 75%, transparent 25%);
+    }
   }
 }
 

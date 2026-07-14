@@ -1,5 +1,6 @@
 .footer {
   padding: 4rem 1rem 0.5rem;
+  border-top: 1px dotted var(--accent);
 }
 
 .content {
@@ -7,18 +8,15 @@
   margin-inline: auto;
 }
 
+.layout {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 4rem;
+}
+
 .links {
   margin-bottom: 2rem;
   list-style: none;
-}
-
-.link > a {
-  color: var(--accent);
-  transition: color 0.15s ease;
-
-  &:hover {
-    color: color-mix(var(--accent) 75%, transparent 25%);
-  }
 }
 
 .copy {
