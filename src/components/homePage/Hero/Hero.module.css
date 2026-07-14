@@ -1,8 +1,10 @@
 .section {
+  position: relative;
   display: flex;
   align-items: flex-end;
   min-height: 50vh;
   padding: 6rem var(--space-small);
+  overflow: hidden;
 }
 
 .title {
