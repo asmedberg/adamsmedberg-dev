@@ -1,12 +1,12 @@
 .section {
-  padding-inline: 4rem;
+  padding-inline: var(--space-small);
   border-top: 1px dotted var(--accent);
 }
 
 .item {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: 1fr;
+  gap: var(--space-normal) var(--space-small);
   padding-block: 4rem;
   border-bottom: 1px dotted var(--accent);
 
@@ -21,7 +21,7 @@
 }
 
 .title {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: bold;
   color: var(--accent);
 }
@@ -35,7 +35,7 @@
 }
 
 .description {
-  margin-block: 1rem;
+  margin-block: var(--space-small);
   text-wrap: pretty;
 }
 
@@ -79,4 +79,26 @@
   width: 100%;
   max-width: 100%;
   height: auto;
+}
+
+@media (min-width: 37.5rem) {
+  .section {
+    padding-inline: var(--space-normal);
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+}
+
+@media (min-width: 50rem) {
+  .item {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 75rem) {
+  .item {
+    gap: var(--space-normal);
+  }
 }
