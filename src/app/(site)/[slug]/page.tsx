@@ -9,6 +9,7 @@ import { getImageDimensions } from "@/sanity/helpers/getImageDimensions";
 import { getFileAsset } from "@/sanity/helpers/getFileAsset";
 import { WORKS_QUERY, WORK_QUERY } from "@/sanity/lib/queries";
 import { SanityFileAssetReference, SanityImageAssetReference } from "@/sanity/types/sanity.types";
+import Content from "@/components/Content";
 import StackList from "@/components/StackList";
 import styles from "./page.module.css";
 
@@ -89,33 +90,39 @@ export default async function Page(props: PageProps<"/[slug]">) {
   if (!work) notFound();
 
   return (
-    <main className={styles.main}>
-      <section className={styles.hero}>
-        <h1 className={styles.headingOne}>{work.title}</h1>
-        <p className={styles.category}>{work.category}</p>
-        <p className={styles.description}>{work.description}</p>
+    <main>
+      <section className={`${styles.section} ${styles.hero}`}>
+        <Content>
+          <h1 className={styles.headingOne}>{work.title}</h1>
+          <p className={styles.category}>{work.category}</p>
+          <p className={styles.description}>{work.description}</p>
+        </Content>
       </section>
-      <section className={styles.content}>
-        <div className={styles.text}>
-          <PortableText value={work.content} components={textComponents} />
-          <StackList stack={work.stack} />
-        </div>
-        <div className={styles.visuals}>
-          {work.visuals?.map(v => (
-            <div key={v._key} className={styles.visualItem}>
-              {v._type === "image" ? (
-                <WorkImage asset={v.asset} altText={v.altText} />
-              ) : v._type === "video" ? (
-                <WorkVideo
-                  asset={v.asset}
-                  title={v.title}
-                  iosFallback={v.iosFallback?.asset}
-                  poster={v.poster?.asset}
-                />
-              ) : null}
+      <section className={styles.section}>
+        <Content>
+          <div className={styles.layout}>
+            <div className={styles.text}>
+              <PortableText value={work.content} components={textComponents} />
+              <StackList stack={work.stack} />
             </div>
-          ))}
-        </div>
+            <div className={styles.visuals}>
+              {work.visuals?.map(v => (
+                <div key={v._key} className={styles.visualItem}>
+                  {v._type === "image" ? (
+                    <WorkImage asset={v.asset} altText={v.altText} />
+                  ) : v._type === "video" ? (
+                    <WorkVideo
+                      asset={v.asset}
+                      title={v.title}
+                      iosFallback={v.iosFallback?.asset}
+                      poster={v.poster?.asset}
+                    />
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Content>
       </section>
     </main>
   );

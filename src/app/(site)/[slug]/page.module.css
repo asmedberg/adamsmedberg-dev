@@ -1,10 +1,8 @@
-.main {
+.section {
   padding-inline: 4rem;
 }
 
 .hero {
-  max-width: var(--content-width);
-  margin-inline: auto;
   padding-block: 6rem;
   border-bottom: 1px dotted var(--accent);
 }
@@ -23,12 +21,10 @@
   max-width: 62ch;
 }
 
-.content {
+.layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4rem;
-  max-width: var(--content-width);
-  margin-inline: auto;
   padding-block: 4rem;
 }
 

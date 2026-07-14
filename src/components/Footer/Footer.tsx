@@ -1,9 +1,10 @@
+import Content from "../Content";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.content}>
+      <Content>
         <div className={styles.layout}>
           <div>
             <h3>Get In Touch</h3>
@@ -33,7 +34,7 @@ export default function Footer() {
         <div className={styles.copy}>
           <small>&copy; {new Date().getFullYear()} Adam Smedberg</small>
         </div>
-      </div>
+      </Content>
     </footer>
   );
 }
