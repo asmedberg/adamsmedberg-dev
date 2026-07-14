@@ -9,6 +9,15 @@
   border-bottom: 1px dotted var(--accent);
 }
 
+.category {
+  margin-bottom: 1rem;
+  font-family: var(--font-space-mono);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: color-mix(var(--foreground) 60%, transparent 40%);
+}
+
 .description {
   font-size: 1.75rem;
   max-width: 62ch;

@@ -4,6 +4,7 @@ import { sanityFetch } from "@/sanity/lib/live";
 import { urlFor } from "@/sanity/lib/image";
 import { getImageDimensions } from "@/sanity/helpers/getImageDimensions";
 import { WORKLIST_QUERY } from "@/sanity/lib/queries";
+import StackList from "@/components/StackList";
 import styles from "./Work.module.css";
 
 type AssetType = {
@@ -41,15 +42,7 @@ export default async function Work() {
             <h2 className={styles.title}>{w.title}</h2>
             <p className={styles.category}>{w.category}</p>
             <p className={styles.description}>{w.description}</p>
-            {w.stack && (
-              <ul className={styles.stack}>
-                {w.stack.map(s => (
-                  <li key={s} className={styles.stackItem}>
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <StackList stack={w.stack} />
             <Link href={`/${w.slug}`} className={styles.link}>
               View Project
             </Link>

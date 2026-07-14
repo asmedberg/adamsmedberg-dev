@@ -9,6 +9,7 @@ import { getImageDimensions } from "@/sanity/helpers/getImageDimensions";
 import { getFileAsset } from "@/sanity/helpers/getFileAsset";
 import { WORKS_QUERY, WORK_QUERY } from "@/sanity/lib/queries";
 import { SanityFileAssetReference, SanityImageAssetReference } from "@/sanity/types/sanity.types";
+import StackList from "@/components/StackList";
 import styles from "./page.module.css";
 
 export async function generateStaticParams() {
@@ -91,11 +92,13 @@ export default async function Page(props: PageProps<"/[slug]">) {
     <main className={styles.main}>
       <section className={styles.hero}>
         <h1 className={styles.headingOne}>{work.title}</h1>
+        <p className={styles.category}>{work.category}</p>
         <p className={styles.description}>{work.description}</p>
       </section>
       <section className={styles.content}>
         <div className={styles.text}>
           <PortableText value={work.content} components={textComponents} />
+          <StackList stack={work.stack} />
         </div>
         <div className={styles.visuals}>
           {work.visuals?.map(v => (
