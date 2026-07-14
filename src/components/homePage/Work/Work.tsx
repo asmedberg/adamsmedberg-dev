@@ -4,6 +4,7 @@ import { sanityFetch } from "@/sanity/lib/live";
 import { urlFor } from "@/sanity/lib/image";
 import { getImageDimensions } from "@/sanity/helpers/getImageDimensions";
 import { WORKLIST_QUERY } from "@/sanity/lib/queries";
+import Content from "@/components/Content";
 import StackList from "@/components/StackList";
 import styles from "./Work.module.css";
 
@@ -36,20 +37,22 @@ export default async function Work() {
 
   return (
     <section className={styles.section}>
-      {work?.map(w => (
-        <div key={w._id} className={styles.item}>
-          <div className={styles.details}>
-            <h2 className={styles.title}>{w.title}</h2>
-            <p className={styles.category}>{w.category}</p>
-            <p className={styles.description}>{w.description}</p>
-            <StackList stack={w.stack} />
-            <Link href={`/${w.slug}`} className={styles.link}>
-              View Project
-            </Link>
+      <Content>
+        {work?.map(w => (
+          <div key={w._id} className={styles.item}>
+            <div className={styles.details}>
+              <h2 className={styles.title}>{w.title}</h2>
+              <p className={styles.category}>{w.category}</p>
+              <p className={styles.description}>{w.description}</p>
+              <StackList stack={w.stack} />
+              <Link href={`/${w.slug}`} className={styles.link}>
+                View Project
+              </Link>
+            </div>
+            <Preview asset={w.preview?.asset} altText={w.preview?.altText} />
           </div>
-          <Preview asset={w.preview?.asset} altText={w.preview?.altText} />
-        </div>
-      ))}
+        ))}
+      </Content>
     </section>
   );
 }
