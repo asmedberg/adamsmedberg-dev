@@ -3,19 +3,32 @@
   border-bottom: 1px dotted var(--accent);
 }
 
-.title {
-  display: inline-block;
-  font-size: 1.25rem;
-  font-weight: bold;
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+.link {
+  display: inline-flex;
+  align-items: center;
   color: var(--accent);
   transition: color 0.15s ease;
 
   &:hover {
     color: color-mix(var(--accent) 75%, transparent 25%);
   }
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
 }
 
 @media (min-width: 37.5rem) {
