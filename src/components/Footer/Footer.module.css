@@ -1,0 +1,30 @@
+.footer {
+  padding: 4rem 1rem 0.5rem;
+}
+
+.content {
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.links {
+  margin-bottom: 2rem;
+  list-style: none;
+}
+
+.link > a {
+  color: var(--accent);
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: color-mix(var(--accent) 75%, transparent 25%);
+  }
+}
+
+.copy {
+  text-align: center;
+
+  > small {
+    font-size: 0.85rem;
+  }
+}
