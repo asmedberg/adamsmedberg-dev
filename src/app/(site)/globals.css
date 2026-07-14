@@ -5,6 +5,9 @@
   --hover: color-mix(var(--accent) 75%, transparent 25%);
 
   --content-width: 80rem;
+
+  --space-small: 1rem;
+  --space-normal: 4rem;
 }
 
 html {
