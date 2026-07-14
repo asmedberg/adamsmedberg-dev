@@ -1,5 +1,5 @@
 .section {
-  padding-inline: 4rem;
+  padding-inline: var(--space-small);
 }
 
 .hero {
@@ -17,21 +17,20 @@
 }
 
 .description {
-  font-size: 1.75rem;
+  font-size: 1.25rem;
   max-width: 62ch;
+  text-wrap: pretty;
 }
 
 .layout {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4rem;
+  grid-template-columns: 1fr;
+  gap: var(--space-small);
   padding-block: 4rem;
 }
 
 .text {
-  position: sticky;
-  top: 2rem;
-  align-self: start;
+  position: static;
 }
 
 .normal {
@@ -48,19 +47,19 @@
 }
 
 .headingOne {
-  font-size: 3rem;
-}
-
-.headingTwo {
-  font-size: 2.5rem;
-}
-
-.headingThree {
   font-size: 2rem;
 }
 
-.headingFour {
+.headingTwo {
+  font-size: 1.75rem;
+}
+
+.headingThree {
   font-size: 1.5rem;
+}
+
+.headingFour {
+  font-size: 1.25rem;
 }
 
 .visuals {
@@ -87,4 +86,68 @@
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+@media (min-width: 37.5rem) {
+  .section {
+    padding-inline: var(--space-normal);
+  }
+
+  .description {
+    font-size: 1.5rem;
+  }
+
+  .headingOne {
+    font-size: 2.5rem;
+  }
+
+  .headingTwo {
+    font-size: 2.25rem;
+  }
+
+  .headingThree {
+    font-size: 2rem;
+  }
+
+  .headingFour {
+    font-size: 1.75rem;
+  }
+}
+
+@media (min-width: 50rem) {
+  .description {
+    font-size: 1.75rem;
+  }
+
+  .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .text {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+
+  .headingOne {
+    font-size: 3rem;
+  }
+
+  .headingTwo {
+    font-size: 2.5rem;
+  }
+
+  .headingThree {
+    font-size: 2rem;
+  }
+
+  .headingFour {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 75rem) {
+  .layout {
+    gap: var(--space-normal);
+  }
 }
