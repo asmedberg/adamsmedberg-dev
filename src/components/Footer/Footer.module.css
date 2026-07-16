@@ -12,10 +12,18 @@
   display: flex;
   flex-flow: row wrap;
   gap: 2rem 4rem;
+  margin-bottom: 4rem;
+}
+
+.contact {
+  margin-bottom: 1rem;
+}
+
+.work {
+  max-width: 72ch;
 }
 
 .links {
-  margin-bottom: 2rem;
   list-style: none;
 }
 
