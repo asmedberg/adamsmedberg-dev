@@ -38,6 +38,15 @@ body {
   margin: 0;
 }
 
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 30%, transparent 70%);
+}
+
+*:focus-visible {
+  outline: 1px dotted var(--accent);
+  outline-offset: 0.25rem;
+}
+
 h1,
 h2,
 h3,
@@ -53,7 +62,8 @@ a {
   text-decoration: none;
   transition: color 0.15s ease;
 
-  &:hover {
+  &:hover,
+  &:focus {
     color: var(--hover);
   }
 }

@@ -64,6 +64,7 @@
     transition: border-color 0.15s ease;
   }
 
+  &:focus,
   &:hover {
     color: var(--background);
     background: color-mix(var(--accent) 75%, transparent 25%);
@@ -71,6 +72,19 @@
     &::before {
       border-left-color: color-mix(var(--accent) 75%, transparent 25%);
     }
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem;
+    right: calc(-1.125rem - 0.25rem);
+    border: 1px dotted var(--accent);
+    pointer-events: none;
   }
 }
 

@@ -9,7 +9,8 @@
   color: var(--accent);
   transition: color 0.15s ease;
 
-  &:hover {
+  &:hover,
+  &:focus {
     color: color-mix(var(--accent) 75%, transparent 25%);
   }
 }
