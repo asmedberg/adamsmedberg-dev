@@ -3,7 +3,7 @@ import Work from "@/components/homePage/Work";
 
 export default function Home() {
   return (
-    <main>
+    <main id="main">
       <Hero />
       <Work />
     </main>

@@ -90,7 +90,7 @@ export default async function Page(props: PageProps<"/[slug]">) {
   if (!work) notFound();
 
   return (
-    <main>
+    <main id="main">
       <section className={`${styles.section} ${styles.hero}`}>
         <Content>
           <h1 className={styles.headingOne}>{work.title}</h1>
