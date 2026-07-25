@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ hostname: "cdn.sanity.io" }],
     qualities: [75, 100]
   },
+  transpilePackages: ["three"],
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   }
