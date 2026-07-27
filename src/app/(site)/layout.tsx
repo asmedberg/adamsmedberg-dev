@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Space_Mono } from "next/font/google";
 import { SanityLive } from "@/sanity/lib/live";
 import SkipLink from "@/components/SkipLink";
+import PointCloud from "@/components/PointCloud";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="en" className={`${spaceGrotesk.variable} ${spaceMono.variable}`}>
       <body>
         <SkipLink />
+        <PointCloud />
         <Header />
         {children}
         <Footer />

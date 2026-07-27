@@ -1,6 +1,7 @@
 .header {
   padding: 0.75rem var(--space-small) 0.5rem;
   border-bottom: 1px dotted var(--accent);
+  background: var(--background);
 }
 
 .link {

@@ -1,7 +1,7 @@
 import { sanityFetch } from "@/sanity/lib/live";
 import { HERO_QUERY } from "@/sanity/lib/queries";
 import Content from "@/components/Content";
-import PointCloud from "./PointCloud";
+import Sphere from "./Sphere";
 import styles from "./Hero.module.css";
 
 export default async function Hero() {
@@ -9,7 +9,7 @@ export default async function Hero() {
 
   return (
     <section className={styles.section}>
-      <PointCloud />
+      <Sphere amplitude={0.1} speed={0.2} position={[1.75, 0, 0]} rotationSpeed={0.5} />
       <Content>
         <h1 className={styles.title}>{data?.title}</h1>
         <p className={styles.intro}>{data?.intro}</p>
