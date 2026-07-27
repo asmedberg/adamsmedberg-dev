@@ -12,7 +12,7 @@
 
   &:hover,
   &:focus {
-    color: color-mix(var(--accent) 75%, transparent 25%);
+    color: color-mix(in srgb, var(--accent) 75%, transparent 25%);
   }
 }
 

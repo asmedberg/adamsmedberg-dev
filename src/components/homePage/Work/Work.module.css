@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-normal) var(--space-small);
-  padding-block: 4rem;
+  padding-block: 2rem;
   border-bottom: 1px dotted var(--accent);
 
   &:last-child {
@@ -31,7 +31,7 @@
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: color-mix(var(--foreground) 60%, transparent 40%);
+  color: color-mix(in srgb, var(--foreground) 60%, transparent 40%);
 }
 
 .description {
@@ -67,10 +67,10 @@
   &:focus,
   &:hover {
     color: var(--background);
-    background: color-mix(var(--accent) 75%, transparent 25%);
+    background: color-mix(in srgb, var(--accent) 75%, transparent 25%);
 
     &::before {
-      border-left-color: color-mix(var(--accent) 75%, transparent 25%);
+      border-left-color: color-mix(in srgb, var(--accent) 75%, transparent 25%);
     }
   }
 
@@ -103,11 +103,16 @@
   .title {
     font-size: 1.75rem;
   }
+
+  .item {
+    padding-block: 4rem;
+  }
 }
 
 @media (min-width: 50rem) {
   .item {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 6rem;
   }
 }
 

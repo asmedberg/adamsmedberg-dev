@@ -2,7 +2,8 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: 50vh;
+  min-height: 20rem;
+  height: 50vh;
   padding: 4rem var(--space-small);
   overflow: hidden;
 }

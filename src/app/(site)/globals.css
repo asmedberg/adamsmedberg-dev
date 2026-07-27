@@ -2,7 +2,7 @@
   --background: #121316;
   --foreground: #eceae3;
   --accent: #c4f042;
-  --hover: color-mix(var(--accent) 75%, transparent 25%);
+  --hover: color-mix(in srgb, var(--accent) 75%, transparent 25%);
 
   --content-width: 80rem;
 
