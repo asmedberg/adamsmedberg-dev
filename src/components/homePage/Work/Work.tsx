@@ -16,10 +16,11 @@ type AssetType = {
 type PreviewProps = {
   asset?: AssetType;
   altText?: string;
+  eager?: boolean;
 };
 
 const Preview = (props: PreviewProps) => {
-  const { asset, altText } = props;
+  const { asset, altText, eager } = props;
 
   if (!asset) return null;
 
@@ -28,7 +29,17 @@ const Preview = (props: PreviewProps) => {
 
   if (!src) return null;
 
-  return <Image src={src} width={width} height={height} alt={altText ?? "Work Thumbnail"} className={styles.image} />;
+  return (
+    <Image
+      src={src}
+      width={width}
+      height={height}
+      alt={altText ?? "Work Thumbnail"}
+      className={styles.image}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : "auto"}
+    />
+  );
 };
 
 export default async function Work() {
@@ -38,7 +49,7 @@ export default async function Work() {
   return (
     <section className={styles.section}>
       <Content>
-        {work?.map(w => (
+        {work?.map((w, i) => (
           <div key={w._id} className={styles.item}>
             <div className={styles.details}>
               <h2 className={styles.title}>{w.title}</h2>
@@ -49,7 +60,7 @@ export default async function Work() {
                 View Project
               </Link>
             </div>
-            <Preview asset={w.preview?.asset} altText={w.preview?.altText} />
+            <Preview asset={w.preview?.asset} altText={w.preview?.altText} eager={i === 0} />
           </div>
         ))}
       </Content>
