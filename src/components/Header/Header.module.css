@@ -9,7 +9,12 @@
   justify-content: space-between;
 }
 
-.contact {
+.navLinks {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navLink {
   font-family: var(--font-space-mono), monospace;
   font-size: 0.875rem;
   letter-spacing: 0.08em;

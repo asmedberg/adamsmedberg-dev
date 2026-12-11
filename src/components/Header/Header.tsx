@@ -23,9 +23,14 @@ export default function Header() {
             </svg>
             <span className={styles.srOnly}>Home</span>
           </Link>
-          <a href="#contact" className={styles.contact}>
-            Contact
-          </a>
+          <div className={styles.navLinks}>
+            <a href="/adam-smedberg-resume.pdf" download className={styles.navLink}>
+              Resume<span className={styles.srOnly}> (PDF)</span>
+            </a>
+            <a href="#contact" className={styles.navLink}>
+              Contact
+            </a>
+          </div>
         </nav>
       </Content>
     </header>
