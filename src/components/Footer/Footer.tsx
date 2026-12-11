@@ -29,17 +29,11 @@ export default function Footer() {
           </div>
           <div className={styles.work}>
             <h3>Let&rsquo;s Work Together</h3>
-            <p>Currently open to full-time and contract opportunities.</p>
+            <p>Open to full-time roles, remote or in Portland.</p>
             <p>
               I build websites and interactive experiences for businesses of all sizes, from small agencies to
               enterprise brands. Available on an hourly or project basis for web development, CMS builds, and custom
               interactive work.
-            </p>
-            <p>
-              See more here:{" "}
-              <a href="https://out-of-site.com" target="_blank" rel="noreferrer noopener">
-                Out of Site - https://out-of-site.com
-              </a>
             </p>
           </div>
         </div>
