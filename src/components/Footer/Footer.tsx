@@ -7,7 +7,7 @@ export default function Footer() {
       <Content>
         <div className={styles.layout}>
           <div>
-            <div className={styles.contact}>
+            <div id="contact" className={styles.contact}>
               <h3>Get In Touch</h3>
               <a href="mailto:asmedberg@gmail.com">asmedberg@gmail.com</a>
             </div>

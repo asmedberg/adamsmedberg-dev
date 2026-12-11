@@ -3,6 +3,19 @@
   border-bottom: 1px dotted var(--accent);
 }
 
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.contact {
+  font-family: var(--font-space-mono), monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .link {
   display: inline-flex;
   align-items: center;
