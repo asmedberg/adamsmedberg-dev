@@ -22,6 +22,12 @@ export const WORKLIST_QUERY = defineQuery(`
   }
 `);
 
+export const ABOUT_QUERY = defineQuery(`
+  *[_type == "homePage"][0]{
+    about
+  }
+`);
+
 export const WORKS_QUERY = defineQuery(`
   *[_type=="work" && defined(slug)]
 `);
