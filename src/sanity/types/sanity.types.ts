@@ -142,6 +142,62 @@ export type HomePage = {
       _key: string;
     } & WorkReference
   >;
+  about?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: never;
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+};
+
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType?: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
 };
 
 export type SanityImagePaletteSwatch = {
@@ -250,6 +306,8 @@ export type AllSanitySchemaTypes =
   | Slug
   | WorkReference
   | HomePage
+  | SanityReleaseMetadata
+  | SystemRelease
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -287,6 +345,30 @@ export type WORKLIST_QUERY_RESULT = {
       altText?: string;
       _type: "image";
     } | null;
+  }> | null;
+} | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: ABOUT_QUERY
+// Query: *[_type == "homePage"][0]{    about  }
+export type ABOUT_QUERY_RESULT = {
+  about: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: never;
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
   }> | null;
 } | null;
 
@@ -439,12 +521,16 @@ export type WORK_QUERY_RESULT = {
 } | null;
 
 // Query TypeMap
-import "@sanity/client";
-declare module "@sanity/client" {
+declare global {
   interface SanityQueries {
     '\n  *[_type == "homePage"][0]{\n    title,\n    intro\n  }\n': HERO_QUERY_RESULT;
     '\n  *[_type == "homePage"][0]{\n    work[]->{\n      _id,\n      title,\n      "slug": slug.current,\n      category,\n      description,\n      stack,\n      date,\n      preview\n    }\n  }\n': WORKLIST_QUERY_RESULT;
+    '\n  *[_type == "homePage"][0]{\n    about\n  }\n': ABOUT_QUERY_RESULT;
     '\n  *[_type=="work" && defined(slug)]\n': WORKS_QUERY_RESULT;
     '\n  *[_type=="work" && slug.current == $slug][0]\n': WORK_QUERY_RESULT;
   }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
 }

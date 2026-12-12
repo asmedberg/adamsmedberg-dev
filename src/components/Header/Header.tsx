@@ -24,6 +24,9 @@ export default function Header() {
             <span className={styles.srOnly}>Home</span>
           </Link>
           <div className={styles.navLinks}>
+            <Link href="/#about" className={styles.navLink}>
+              About
+            </Link>
             <a href="/adam-smedberg-resume.pdf" download className={styles.navLink}>
               Resume<span className={styles.srOnly}> (PDF)</span>
             </a>
